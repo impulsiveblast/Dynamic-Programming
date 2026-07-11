@@ -1,0 +1,48 @@
+class Solution {
+public:
+
+int solve(vector<int>& cost,vector<int> &dp,int i)
+{
+      if(i==0)
+      {
+        return cost[0];
+      }
+
+      if(i==1)
+      {
+        return cost[1];
+      }
+
+     if(dp[i]!=-1)
+     {
+        return dp[i];
+     }
+ 
+
+       dp[i]=cost[i]+min(solve(cost,dp,i-1),solve(cost,dp,i-2));
+       
+
+       return dp[i];
+}
+
+    int minCostClimbingStairs(vector<int>& cost) 
+    {
+     
+      vector<int> dp(cost.size(),-1);
+     
+
+      return min(solve(cost,dp,cost.size()-1),solve(cost,dp,cost.size()-2));
+      
+       
+  }
+};
+
+
+>>as given in the question ..... in order to reach any step we wd have had  make 1 or 2 jumps from prev step
+>>cost made= cost of 1 step back and cost of 2 steps back minimum of both is the cost to reach present step
+>>finally as we have to reach the end i.e n or cost.size() before we have to reach either cost.size()-1 or cost.size()-2
+>>so we have to try to reach and calculate total cost of either n-1 or n-2 and take minimum of it to give minimum ossible answer
+
+
+
+
