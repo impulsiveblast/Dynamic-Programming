@@ -1,0 +1,57 @@
+class Solution {
+  public:
+  
+  int solve(vector<int>& height,int i,vector<int> &dp)
+  {
+      
+      if(i==0)
+      {
+          return 0;
+      }
+      
+      if(dp[i]!=-1)
+      {
+          return dp[i];
+      }
+      
+      int step1=solve(height,i-1,dp)+abs(height[i-1]-height[i]);
+      
+      int step2=INT_MAX;
+      
+      if(i>=2)
+      {
+          step2=solve(height,i-2,dp)+abs(height[i-2]-height[i]);
+      }
+    
+    dp[i]=min(step1,step2);
+    
+     return dp[i];
+  }
+  
+    int minCost(vector<int>& height) {
+        // Code here
+        
+        vector<int> dp(height.size(),-1);
+        
+        if(height.size()>1)
+        {
+            return solve(height,height.size()-1,dp);
+        }
+        
+        
+        return 0;
+    }
+};
+
+
+
+
+>> we can either make 1 jump or 2 jumps to reach .
+>> in each jump abs val of the diffrence bew the values at the indexs is chosen .
+>> we proceed recursively in 2 parts each for each index left taking 1 jump and right taking 2 jumps each .
+>> minimum value of each step is takken as the final value to be considered .
+>>return the min value .
+>> store the min value at each stage on dp array i meaning the step number at which we are at.  
+
+
+
